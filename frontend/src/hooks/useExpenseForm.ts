@@ -45,8 +45,12 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       newErrors.category = "Category is required";
     }
 
+    const todayStr = formatDate(new Date());
+    
     if (!formData.date) {
       newErrors.date = "Date is required";
+    } else if (formData.date > todayStr) {
+      newErrors.date = "Expense date cannot be in the future";
     }
 
     setErrors(newErrors);
