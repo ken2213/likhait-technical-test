@@ -4,7 +4,8 @@
 
 import React, { useState, useEffect } from "react";
 import { ExpenseFormData } from "../types";
-import { fetchCategories } from "../services/api"; // Updated import
+import { fetchCategories } from "../services/api";
+import { formatDate } from "../utils/expenseUtils"; // Added import for date helper
 import { TextField, SelectBox, Button } from "../vibes";
 import { useExpenseForm } from "../hooks/useExpenseForm";
 
@@ -61,6 +62,9 @@ export function ExpenseForm({
     label: category.name,
   }));
 
+  // Helper to store today's date formatted as YYYY-MM-DD
+  const todayDateStr = formatDate(new Date());
+
   return (
     <form onSubmit={handleSubmit} style={formStyle}>
       <TextField
@@ -102,6 +106,7 @@ export function ExpenseForm({
         value={formData.date}
         onChange={(e) => handleChange("date", e.target.value)}
         error={errors.date}
+        max={todayDateStr}
         fullWidth
         required
       />
